@@ -1,0 +1,50 @@
+{% extends "portfolio/base.html" %}
+
+{% block content %}
+
+  <section class="hero">
+    <p class="hero__eyebrow">Full-stack developer</p>
+    <h1 class="hero__title">I build web apps and tools<br>that solve real problems.</h1>
+    <p class="hero__lede">
+      From idea to production &mdash; product thinking, backend systems, and the
+      interfaces that make them usable.
+    </p>
+  </section>
+
+  <section id="work" class="work">
+    <h2 class="section-heading">Selected work</h2>
+
+    {% for project in projects %}
+      <a href="{{ project.get_absolute_url }}" class="work-item">
+        <div class="work-item__row">
+          <h3 class="work-item__title">{{ project.title }}</h3>
+          <span class="work-item__year">{{ project.year }}</span>
+        </div>
+        <p class="work-item__tagline">{{ project.tagline }}</p>
+        <p class="work-item__stack">
+          {% for tech in project.tech_list %}<span>{{ tech }}</span>{% endfor %}
+        </p>
+      </a>
+    {% empty %}
+      <p class="text-muted">No projects yet &mdash; add one from the admin.</p>
+    {% endfor %}
+  </section>
+
+  <section id="about" class="about">
+    <h2 class="section-heading">About</h2>
+    <p>
+      I'm a developer who likes taking a problem from a rough idea to a working,
+      maintainable product &mdash; comfortable across the stack, from data models
+      and APIs to the interface someone actually uses. I care about building
+      things that are simple to reason about and pleasant to use.
+    </p>
+  </section>
+
+  <section id="contact" class="contact">
+    <h2 class="section-heading">Contact</h2>
+    <p>
+      Have a project in mind? <a href="mailto:hello@example.com">hello@example.com</a>
+    </p>
+  </section>
+
+{% endblock %}

@@ -1,0 +1,40 @@
+{% extends "portfolio/base.html" %}
+
+{% block title %}{{ project.title }} &middot; Sajeyks{% endblock %}
+{% block meta_description %}{{ project.tagline }}{% endblock %}
+
+{% block content %}
+
+  <article class="case-study">
+    <a href="{% url 'portfolio:home' %}#work" class="case-study__back">&larr; Work</a>
+
+    <header class="case-study__header">
+      <div class="case-study__meta">
+        <span>{{ project.year }}</span>
+        {% if project.role %}<span>{{ project.role }}</span>{% endif %}
+      </div>
+      <h1 class="case-study__title">{{ project.title }}</h1>
+      <p class="case-study__tagline">{{ project.tagline }}</p>
+
+      <p class="work-item__stack">
+        {% for tech in project.tech_list %}<span>{{ tech }}</span>{% endfor %}
+      </p>
+
+      <div class="case-study__links">
+        {% if project.live_url %}<a href="{{ project.live_url }}" target="_blank" rel="noopener">View live &rarr;</a>{% endif %}
+        {% if project.repo_url %}<a href="{{ project.repo_url }}" target="_blank" rel="noopener">Source &rarr;</a>{% endif %}
+      </div>
+    </header>
+
+    {% if project.cover_image %}
+      <img src="{{ project.cover_image.url }}" alt="{{ project.title }}" class="case-study__cover">
+    {% endif %}
+
+    <div class="case-study__body">
+      {% for paragraph in project.description_paragraphs %}
+        <p>{{ paragraph }}</p>
+      {% endfor %}
+    </div>
+  </article>
+
+{% endblock %}
