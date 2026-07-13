@@ -1,0 +1,17 @@
+# Python / Django
+.venv/
+__pycache__/
+*.py[cod]
+*.pyo
+db.sqlite3
+staticfiles/
+*.log
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# OS
+.DS_Store
+Thumbs.db
