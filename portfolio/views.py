@@ -5,11 +5,11 @@ from .models import Article, Milestone, Project
 TECH_CATEGORIES = [
     (
         "Backend & Data",
-        ["Django", "PostgreSQL", "Redis", "PyMuPDF", "SeaweedFS", "ClamAV"],
+        ["Django", "PostgreSQL", "Redis", "PyMuPDF", "SeaweedFS", "ClamAV", "k-means clustering"],
     ),
     (
         "Infrastructure & DevOps",
-        ["Docker", "Docker Compose", "Celery", "Celery Beat", "Traefik", "S3 backups"],
+        ["Docker", "Docker Compose", "Celery", "Celery Beat", "Traefik", "S3 backups", "Cloudflare"],
     ),
     (
         "Networking & Identity",
@@ -17,11 +17,11 @@ TECH_CATEGORIES = [
     ),
     (
         "Payments & Messaging",
-        ["Paystack", "Stalwart Mail", "Cloudflare"],
+        ["Paystack", "Stalwart Mail"],
     ),
     (
         "Frontend & Client",
-        ["Bootstrap", "JavaScript", "Client-side JavaScript", "k-means clustering"],
+        ["Bootstrap", "JavaScript", "Client-side JavaScript"],
     ),
 ]
 
