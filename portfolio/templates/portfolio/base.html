@@ -5,7 +5,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% block title %}Sajeyks{% endblock %}</title>
-  <meta name="description" content="{% block meta_description %}I find problems worth solving and ship the software that solves them. Live products in ISP infrastructure, travel, legal tech, and consumer apps.{% endblock %}">
+  <meta name="description" content="{% block meta_description %}I design, build, deploy, and operate real software products, end to end.{% endblock %}">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -21,8 +21,11 @@
       <div class="site-header__row">
         <a href="{% url 'portfolio:home' %}" class="site-header__mark">Sajeyks</a>
         <nav class="site-header__links">
-          <a href="{% url 'portfolio:home' %}#work">Work</a>
           <a href="{% url 'portfolio:home' %}#about">About</a>
+          <a href="{% url 'portfolio:home' %}#work">Work</a>
+          <a href="{% url 'portfolio:home' %}#writing">Writing</a>
+          <a href="{% url 'portfolio:home' %}#timeline">Timeline</a>
+          <a href="{% url 'portfolio:home' %}#stack">Stack</a>
           <a href="{% url 'portfolio:home' %}#contact">Contact</a>
         </nav>
       </div>

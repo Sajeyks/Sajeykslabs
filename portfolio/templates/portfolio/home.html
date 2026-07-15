@@ -3,17 +3,43 @@
 {% block content %}
 
   <section class="hero">
-    <p class="hero__eyebrow">Problem solver. Builder of solutions.</p>
-    <h1 class="hero__title">I find problems worth solving,<br>then I ship what solves them.</h1>
+    <p class="hero__eyebrow">Founding Engineer.</p>
+    <h1 class="hero__title">I build, deploy, operate,<br>and <em>grow</em> real software products.</h1>
     <p class="hero__lede">
-      Five live products across ISP infrastructure, travel booking, legal tech,
-      design tooling, and consumer apps. Each one started as a real problem,
-      not a technology I wanted to try.
+      Five self-built products, designed, shipped, and operated
+      in production, each used by real people who depend on it.
+    </p>
+  </section>
+
+  <section id="about" class="about">
+    <h2 class="section-heading">About</h2>
+    <p>
+      I build software because it is how I solve real operational problems
+      through technology. I have designed, built, deployed, and operated
+      multiple production software products, from the first line of code to
+      the customer using it.
+    </p>
+    <p class="about__lead-in">I don't only write code. I also:</p>
+    <ul class="about__list">
+      <li>Design products</li>
+      <li>Design system architecture</li>
+      <li>Deploy infrastructure</li>
+      <li>Handle DevOps</li>
+      <li>Talk to customers</li>
+      <li>Do customer support</li>
+      <li>Market products</li>
+      <li>Prioritize features</li>
+      <li>Iterate from user feedback</li>
+    </ul>
+    <p>
+      I enjoy taking a product from a rough idea to something live in
+      production. My long-term goal is to found a world-class technology
+      company.
     </p>
   </section>
 
   <section id="work" class="work">
-    <h2 class="section-heading">Selected work</h2>
+    <h2 class="section-heading">Featured products</h2>
 
     {% for project in projects %}
       <a href="{{ project.get_absolute_url }}" class="work-item">
@@ -22,35 +48,85 @@
           <span class="work-item__year">{{ project.year }}</span>
         </div>
         <p class="work-item__tagline">{{ project.tagline }}</p>
+        {% if project.highlight_stat %}
+          <p class="work-item__stat">{{ project.highlight_stat }}</p>
+        {% endif %}
+        {% if project.responsibilities_list %}
+          <p class="work-item__stack work-item__stack--muted">
+            {% for item in project.responsibilities_list %}<span>{{ item }}</span>{% endfor %}
+          </p>
+        {% endif %}
         <p class="work-item__stack">
           {% for tech in project.tech_list %}<span>{{ tech }}</span>{% endfor %}
         </p>
       </a>
     {% empty %}
-      <p class="text-muted">No projects yet. Add one from the admin.</p>
+      <p class="text-muted">No products yet. Add one from the admin.</p>
     {% endfor %}
   </section>
 
-  <section id="about" class="about">
-    <h2 class="section-heading">About</h2>
-    <p>
-      I don't start with a technology. I start with a problem: an ISP with no
-      way to manage its own network, a law firm losing filings to formatting
-      errors, a market with no trustworthy place to book a tour. Then I design
-      and build the product that solves it, end to end, from data model and
-      backend through to the interface a real person uses.
-    </p>
-    <p>
-      I work alone, across the full stack, and I take products from idea to
-      something live, used, and depended on. That range is deliberate. It
-      means I can scope a problem correctly before I write a line of code.
-    </p>
+  <section id="writing" class="writing">
+    <h2 class="section-heading">Technical writing</h2>
+
+    {% for article in articles %}
+      <a href="{{ article.url }}" target="_blank" rel="noopener" class="writing-item">
+        <div class="writing-item__row">
+          <h3 class="writing-item__title">{{ article.title }}</h3>
+          <span class="writing-item__publisher">{{ article.publisher }}</span>
+        </div>
+        {% if article.summary %}<p class="writing-item__summary">{{ article.summary }}</p>{% endif %}
+      </a>
+    {% empty %}
+      <p class="text-muted">
+        Published technical articles for Vultr. I also write on LinkedIn
+        about engineering, building products, customer service, and founding
+        companies.
+      </p>
+    {% endfor %}
+  </section>
+
+  <section id="timeline" class="timeline">
+    <h2 class="section-heading">Timeline</h2>
+
+    {% if milestones %}
+      <ol class="timeline__list">
+        {% for milestone in milestones %}
+          <li class="timeline-item">
+            <span class="timeline-item__period">{{ milestone.period }}</span>
+            <h3 class="timeline-item__title">{{ milestone.title }}</h3>
+            {% if milestone.description %}<p class="timeline-item__desc">{{ milestone.description }}</p>{% endif %}
+          </li>
+        {% endfor %}
+      </ol>
+    {% else %}
+      <p class="text-muted">Timeline coming soon.</p>
+    {% endif %}
+  </section>
+
+  <section id="stack" class="stack">
+    <h2 class="section-heading">Architecture &amp; technologies</h2>
+
+    <div class="stack__grid">
+      {% for label, items in architecture_groups %}
+        <div class="stack-group">
+          <h3 class="stack-group__label">{{ label }}</h3>
+          <p class="work-item__stack">
+            {% for item in items %}<span>{{ item }}</span>{% endfor %}
+          </p>
+        </div>
+      {% endfor %}
+    </div>
   </section>
 
   <section id="contact" class="contact">
     <h2 class="section-heading">Contact</h2>
     <p>
-      Have a project in mind? <a href="mailto:hello@example.com">hello@example.com</a>
+      Email: <a href="mailto:{{ site.email }}">{{ site.email }}</a>
+    </p>
+    <p class="contact__links">
+      {% if site.linkedin_url %}<a href="{{ site.linkedin_url }}" target="_blank" rel="noopener">LinkedIn</a>{% endif %}
+      {% if site.github_url %}<a href="{{ site.github_url }}" target="_blank" rel="noopener">GitHub</a>{% endif %}
+      {% if site.resume_url %}<a href="{{ site.resume_url }}" target="_blank" rel="noopener">Resume</a>{% endif %}
     </p>
   </section>
 

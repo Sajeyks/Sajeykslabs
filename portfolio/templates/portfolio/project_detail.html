@@ -6,15 +6,24 @@
 {% block content %}
 
   <article class="case-study">
-    <a href="{% url 'portfolio:home' %}#work" class="case-study__back">&larr; Work</a>
+    <a href="{% url 'portfolio:home' %}#work" class="case-study__back">&larr; Featured products</a>
 
     <header class="case-study__header">
       <div class="case-study__meta">
         <span>{{ project.year }}</span>
-        {% if project.role %}<span>{{ project.role }}</span>{% endif %}
       </div>
       <h1 class="case-study__title">{{ project.title }}</h1>
       <p class="case-study__tagline">{{ project.tagline }}</p>
+
+      {% if project.highlight_stat %}
+        <p class="work-item__stat">{{ project.highlight_stat }}</p>
+      {% endif %}
+
+      {% if project.responsibilities_list %}
+        <p class="work-item__stack work-item__stack--muted">
+          {% for item in project.responsibilities_list %}<span>{{ item }}</span>{% endfor %}
+        </p>
+      {% endif %}
 
       <p class="work-item__stack">
         {% for tech in project.tech_list %}<span>{{ tech }}</span>{% endfor %}
@@ -31,10 +40,45 @@
     {% endif %}
 
     <div class="case-study__body">
-      {% for paragraph in project.description_paragraphs %}
+      <h2 class="case-study__section-heading">Problem</h2>
+      {% for paragraph in project.problem_paragraphs %}
         <p>{{ paragraph }}</p>
       {% endfor %}
+
+      <h2 class="case-study__section-heading">What I built</h2>
+      {% for paragraph in project.solution_paragraphs %}
+        <p>{{ paragraph }}</p>
+      {% endfor %}
+
+      {% if project.features_list %}
+        <h2 class="case-study__section-heading">Key features</h2>
+        <ul class="case-study__list">
+          {% for feature in project.features_list %}
+            <li>{{ feature }}</li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+
+      {% if project.lessons_list %}
+        <h2 class="case-study__section-heading">Lessons</h2>
+        <ul class="case-study__list">
+          {% for lesson in project.lessons_list %}
+            <li>{{ lesson }}</li>
+          {% endfor %}
+        </ul>
+      {% endif %}
     </div>
+
+    {% if project.gallery.all %}
+      <div class="case-study__gallery">
+        {% for image in project.gallery.all %}
+          <figure>
+            <img src="{{ image.image.url }}" alt="{{ image.caption|default:project.title }}">
+            {% if image.caption %}<figcaption>{{ image.caption }}</figcaption>{% endif %}
+          </figure>
+        {% endfor %}
+      </div>
+    {% endif %}
   </article>
 
 {% endblock %}
