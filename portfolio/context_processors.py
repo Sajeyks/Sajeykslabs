@@ -1,7 +1,7 @@
 SITE = {
     "email": "sajeyksmwangi@gmail.com",
-    "linkedin_url": "",
-    "github_url": "",
+    "linkedin_url": "https://www.linkedin.com/in/samuel-mwangi-uno",
+    "github_url": "https://github.com/Sajeyks",
     "resume_url": "",
 }
 
