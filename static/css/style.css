@@ -51,6 +51,17 @@ a {
   text-decoration: none;
 }
 
+/* Inline text links (as opposed to whole-card links like .work-item) need a
+   visible affordance or they read as plain text. */
+p a {
+  color: var(--accent);
+  border-bottom: 1px solid var(--accent-soft);
+}
+
+p a:hover {
+  border-bottom-color: var(--accent);
+}
+
 /* Header */
 
 .site-header {
@@ -261,6 +272,11 @@ a {
   font-family: var(--font-serif);
   font-weight: 500;
   font-size: 1.4rem;
+  transition: color 0.2s ease;
+}
+
+.work-item:hover .work-item__title {
+  color: var(--accent);
 }
 
 .work-item__year {
@@ -387,6 +403,11 @@ a {
 
 /* Writing */
 
+.writing__intro {
+  color: var(--ink-soft);
+  margin: 0 0 1.5rem;
+}
+
 .writing-item {
   display: block;
   padding: 1.25rem 0;
@@ -413,6 +434,11 @@ a {
   font-family: var(--font-serif);
   font-weight: 500;
   font-size: 1.15rem;
+  transition: color 0.2s ease;
+}
+
+.writing-item:hover .writing-item__title {
+  color: var(--accent);
 }
 
 .writing-item__publisher {
