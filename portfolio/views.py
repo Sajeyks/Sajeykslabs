@@ -5,7 +5,7 @@ from .models import Article, Milestone, Project
 TECH_CATEGORIES = [
     (
         "Backend & Data",
-        ["Django", "PostgreSQL", "Redis", "PyMuPDF", "SeaweedFS", "ClamAV", "k-means clustering"],
+        ["Django", "REST API", "PostgreSQL", "Redis", "PyMuPDF", "SeaweedFS", "ClamAV", "k-means clustering"],
     ),
     (
         "Infrastructure & DevOps",

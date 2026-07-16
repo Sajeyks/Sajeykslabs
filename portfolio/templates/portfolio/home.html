@@ -68,6 +68,13 @@
   <section id="writing" class="writing">
     <h2 class="section-heading">Technical writing</h2>
 
+    <p class="writing__intro">
+      Published technical articles for
+      <a href="https://docs.vultr.com/author/samuel-mwangi" target="_blank" rel="noopener">Vultr</a>.
+      I also write on LinkedIn about engineering, building products,
+      customer service, and founding companies.
+    </p>
+
     {% for article in articles %}
       <a href="{{ article.url }}" target="_blank" rel="noopener" class="writing-item">
         <div class="writing-item__row">
@@ -76,13 +83,6 @@
         </div>
         {% if article.summary %}<p class="writing-item__summary">{{ article.summary }}</p>{% endif %}
       </a>
-    {% empty %}
-      <p class="text-muted">
-        Published technical articles for
-        <a href="https://docs.vultr.com/author/samuel-mwangi" target="_blank" rel="noopener">Vultr</a>.
-        I also write on LinkedIn about engineering, building products,
-        customer service, and founding companies.
-      </p>
     {% endfor %}
   </section>
 
