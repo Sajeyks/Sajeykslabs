@@ -74,24 +74,10 @@
             {% if project.highlight_stat %}
               <p class="card__stat">{{ project.highlight_stat }}</p>
             {% endif %}
-            {% if forloop.first %}
-              {% if project.solution_paragraphs %}
-                <p class="card__summary">{{ project.solution_paragraphs.0 }}</p>
-              {% endif %}
-              {% if project.responsibilities_list %}
-                <div class="chips chips--roles">
-                  {% for item in project.responsibilities_list %}<span class="chip">{{ item }}</span>{% endfor %}
-                </div>
-              {% endif %}
-              <div class="chips">
-                {% for tech in project.tech_list %}<span class="chip">{{ tech }}</span>{% endfor %}
-              </div>
-            {% else %}
-              <div class="chips">
-                {% for tech in project.tech_list|slice:":4" %}<span class="chip">{{ tech }}</span>{% endfor %}
-                {% if project.tech_list|length > 4 %}<span class="chip">+{{ project.tech_list|length|add:"-4" }}</span>{% endif %}
-              </div>
-            {% endif %}
+            <div class="chips">
+              {% for tech in project.tech_list|slice:":4" %}<span class="chip">{{ tech }}</span>{% endfor %}
+              {% if project.tech_list|length > 4 %}<span class="chip">+{{ project.tech_list|length|add:"-4" }}</span>{% endif %}
+            </div>
             <div class="card__foot">
               {% if project.live_url %}
                 <a class="btn-link" href="{{ project.live_url }}" target="_blank" rel="noopener">{{ project.live_url|cut:"https://"|cut:"http://"|cut:"/" }} &nearr;</a>
