@@ -10,7 +10,7 @@ class ProjectImageInline(admin.TabularInline):
 
 @admin.register(Project)
 class ProjectAdmin(admin.ModelAdmin):
-    list_display = ("title", "year", "featured", "order")
+    list_display = ("title", "year", "color", "featured", "order")
     list_filter = ("featured", "year")
     search_fields = ("title", "tagline", "tech_stack")
     prepopulated_fields = {"slug": ("title",)}

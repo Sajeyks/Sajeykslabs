@@ -4,6 +4,14 @@ from django.utils.text import slugify
 
 
 class Project(models.Model):
+    COLOR_CHOICES = [
+        ("sky", "Sky"),
+        ("coral", "Coral"),
+        ("mint", "Mint"),
+        ("lilac", "Lilac"),
+        ("butter", "Butter"),
+    ]
+
     title = models.CharField(max_length=120)
     slug = models.SlugField(max_length=140, unique=True, blank=True)
     tagline = models.CharField(
@@ -42,6 +50,12 @@ class Project(models.Model):
     live_url = models.URLField(blank=True)
     repo_url = models.URLField(blank=True)
     cover_image = models.ImageField(upload_to="projects/", blank=True, null=True)
+    color = models.CharField(
+        max_length=10,
+        choices=COLOR_CHOICES,
+        default="sky",
+        help_text="Signature colour used for this product across the site.",
+    )
     featured = models.BooleanField(default=True)
     order = models.PositiveIntegerField(default=0, help_text="Lower numbers appear first.")
     created_at = models.DateTimeField(auto_now_add=True)
