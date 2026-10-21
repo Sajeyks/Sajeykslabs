@@ -16,6 +16,10 @@ TECH_CATEGORIES = [
         ["FreeRADIUS", "MikroTik RouterOS API", "WireGuard"],
     ),
     (
+        "Integrations",
+        ["Google Calendar API", "Google Cloud Vision"],
+    ),
+    (
         "Payments & Messaging",
         ["Paystack", "Stalwart Mail"],
     ),
