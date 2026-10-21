@@ -5,33 +5,34 @@
 
 {% block content %}
 
-  <article class="case-study">
-    <a href="{% url 'portfolio:home' %}#work" class="case-study__back">&larr; Featured products</a>
+  <article class="wrap case-study c-{{ project.color }}">
+    <a href="{% url 'portfolio:home' %}#products" class="case-study__back">&larr; Featured products</a>
 
     <header class="case-study__header">
-      <div class="case-study__meta">
-        <span>{{ project.year }}</span>
+      <div class="card__top">
+        {% if project.live_url %}<span class="live">Live</span>{% endif %}
+        <span class="card__year">{{ project.year }}</span>
       </div>
       <h1 class="case-study__title">{{ project.title }}</h1>
       <p class="case-study__tagline">{{ project.tagline }}</p>
 
       {% if project.highlight_stat %}
-        <p class="work-item__stat">{{ project.highlight_stat }}</p>
+        <p class="card__stat">{{ project.highlight_stat }}</p>
       {% endif %}
 
       {% if project.responsibilities_list %}
-        <p class="work-item__stack work-item__stack--muted">
-          {% for item in project.responsibilities_list %}<span>{{ item }}</span>{% endfor %}
-        </p>
+        <div class="chips chips--roles">
+          {% for item in project.responsibilities_list %}<span class="chip">{{ item }}</span>{% endfor %}
+        </div>
       {% endif %}
 
-      <p class="work-item__stack">
-        {% for tech in project.tech_list %}<span>{{ tech }}</span>{% endfor %}
-      </p>
+      <div class="chips">
+        {% for tech in project.tech_list %}<span class="chip">{{ tech }}</span>{% endfor %}
+      </div>
 
       <div class="case-study__links">
-        {% if project.live_url %}<a href="{{ project.live_url }}" target="_blank" rel="noopener">View live &rarr;</a>{% endif %}
-        {% if project.repo_url %}<a href="{{ project.repo_url }}" target="_blank" rel="noopener">Source &rarr;</a>{% endif %}
+        {% if project.live_url %}<a class="btn-soft" href="{{ project.live_url }}" target="_blank" rel="noopener">View live &nearr;</a>{% endif %}
+        {% if project.repo_url %}<a class="btn-link" href="{{ project.repo_url }}" target="_blank" rel="noopener">Source &nearr;</a>{% endif %}
       </div>
     </header>
 
@@ -40,32 +41,40 @@
     {% endif %}
 
     <div class="case-study__body">
-      <h2 class="case-study__section-heading">Problem</h2>
-      {% for paragraph in project.problem_paragraphs %}
-        <p>{{ paragraph }}</p>
-      {% endfor %}
+      <section class="case-study__block">
+        <h2>Problem</h2>
+        {% for paragraph in project.problem_paragraphs %}
+          <p>{{ paragraph }}</p>
+        {% endfor %}
+      </section>
 
-      <h2 class="case-study__section-heading">What I built</h2>
-      {% for paragraph in project.solution_paragraphs %}
-        <p>{{ paragraph }}</p>
-      {% endfor %}
+      <section class="case-study__block">
+        <h2>What I built</h2>
+        {% for paragraph in project.solution_paragraphs %}
+          <p>{{ paragraph }}</p>
+        {% endfor %}
+      </section>
 
       {% if project.features_list %}
-        <h2 class="case-study__section-heading">Key features</h2>
-        <ul class="case-study__list">
-          {% for feature in project.features_list %}
-            <li>{{ feature }}</li>
-          {% endfor %}
-        </ul>
+        <section class="case-study__block">
+          <h2>Key features</h2>
+          <ul class="case-study__list">
+            {% for feature in project.features_list %}
+              <li>{{ feature }}</li>
+            {% endfor %}
+          </ul>
+        </section>
       {% endif %}
 
       {% if project.lessons_list %}
-        <h2 class="case-study__section-heading">Lessons</h2>
-        <ul class="case-study__list">
-          {% for lesson in project.lessons_list %}
-            <li>{{ lesson }}</li>
-          {% endfor %}
-        </ul>
+        <section class="case-study__block">
+          <h2>Lessons</h2>
+          <ul class="case-study__list">
+            {% for lesson in project.lessons_list %}
+              <li>{{ lesson }}</li>
+            {% endfor %}
+          </ul>
+        </section>
       {% endif %}
     </div>
 
