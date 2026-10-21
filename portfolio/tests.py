@@ -55,6 +55,10 @@ class PageTests(TestCase):
         self.assertContains(response, 'class="card c-coral"')
         self.assertContains(response, 'data-projects="alpha "')
 
+    def test_stylesheet_url_carries_content_hash(self):
+        response = self.client.get(reverse("portfolio:home"))
+        self.assertRegex(response.content.decode(), r'/static/css/style\.css\?v=[0-9a-f]{10}"')
+
     def test_project_detail_uses_product_colour(self):
         response = self.client.get(self.project.get_absolute_url())
         self.assertEqual(response.status_code, 200)
