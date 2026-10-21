@@ -10,6 +10,7 @@ class Project(models.Model):
         ("mint", "Mint"),
         ("lilac", "Lilac"),
         ("butter", "Butter"),
+        ("indigo", "Indigo"),
     ]
 
     title = models.CharField(max_length=120)
