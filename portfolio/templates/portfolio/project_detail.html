@@ -26,10 +26,6 @@
         </div>
       {% endif %}
 
-      <div class="chips">
-        {% for tech in project.tech_list %}<span class="chip">{{ tech }}</span>{% endfor %}
-      </div>
-
       <div class="case-study__links">
         {% if project.live_url %}<a class="btn-soft" href="{{ project.live_url }}" target="_blank" rel="noopener">View live &nearr;</a>{% endif %}
         {% if project.repo_url %}<a class="btn-link" href="{{ project.repo_url }}" target="_blank" rel="noopener">Source &nearr;</a>{% endif %}
@@ -77,6 +73,10 @@
         </section>
       {% endif %}
     </div>
+
+    {% if project.tech_list %}
+      <p class="case-study__stack">Built with {{ project.tech_list|join:", " }}.</p>
+    {% endif %}
 
     {% if project.gallery.all %}
       <div class="case-study__gallery">

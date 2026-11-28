@@ -57,26 +57,6 @@
     if (reduced) draw(); else loop();
   }
 
-  /* Stack legend: highlight the tools a chosen product uses. */
-  function stackFilter() {
-    var legend = document.querySelector("[data-stack-legend]");
-    var grid = document.querySelector("[data-stack-grid]");
-    if (!legend || !grid) return;
-    legend.addEventListener("click", function (e) {
-      var button = e.target.closest("button");
-      if (!button) return;
-      var slug = button.dataset.project;
-      legend.querySelectorAll("button").forEach(function (b) {
-        b.setAttribute("aria-pressed", String(b === button));
-      });
-      grid.classList.toggle("is-filtering", slug !== "all");
-      grid.querySelectorAll(".chip").forEach(function (chip) {
-        var users = chip.dataset.projects.trim().split(/\s+/);
-        chip.classList.toggle("is-on", slug !== "all" && users.indexOf(slug) !== -1);
-      });
-    });
-  }
-
   /* Copy email to clipboard. */
   function copyEmail() {
     var button = document.querySelector("[data-copy-email]");
@@ -97,6 +77,5 @@
   }
 
   ambient();
-  stackFilter();
   copyEmail();
 })();

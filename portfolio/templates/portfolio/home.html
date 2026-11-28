@@ -45,21 +45,12 @@
     </div>
   </div>
 
-  {% if all_tech %}
-    <div class="marquee" aria-hidden="true">
-      <div class="marquee__track">
-        {% for tech in all_tech %}<span>{{ tech }}</span>{% endfor %}
-        {% for tech in all_tech %}<span>{{ tech }}</span>{% endfor %}
-      </div>
-    </div>
-  {% endif %}
-
   <div class="wrap">
 
     <section id="products" class="section">
       <div class="section__head">
         <h2 class="section__title">Featured products</h2>
-        <p class="section__sub">Each product keeps its own colour across the site, from this list to the stack it runs on.</p>
+        <p class="section__sub">Each product keeps its own colour across the site, from this list to its case study.</p>
       </div>
 
       <div class="products">
@@ -74,10 +65,6 @@
             {% if project.highlight_stat %}
               <p class="card__stat">{{ project.highlight_stat }}</p>
             {% endif %}
-            <div class="chips">
-              {% for tech in project.tech_list|slice:":4" %}<span class="chip">{{ tech }}</span>{% endfor %}
-              {% if project.tech_list|length > 4 %}<span class="chip">+{{ project.tech_list|length|add:"-4" }}</span>{% endif %}
-            </div>
             <div class="card__foot">
               {% if project.live_url %}
                 <a class="btn-link" href="{{ project.live_url }}" target="_blank" rel="noopener">{{ project.live_url|cut:"https://"|cut:"http://"|cut:"/" }} &nearr;</a>
@@ -153,37 +140,6 @@
       <div class="goal">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg>
         <span>My long-term goal is to found a world-class technology company.</span>
-      </div>
-    </section>
-
-    <section id="stack" class="section">
-      <div class="section__head">
-        <p class="eyebrow">Architecture &amp; technologies</p>
-        <h2 class="section__title">The stack, traced to the products that run it.</h2>
-        <p class="section__sub">Pick a product to light up what it uses. The dots on each tool show every product that depends on it.</p>
-      </div>
-
-      <div class="legend" data-stack-legend>
-        <button type="button" data-project="all" aria-pressed="true"><span class="swatch swatch--ink"></span>All</button>
-        {% for project in projects %}
-          <button type="button" class="c-{{ project.color }}" data-project="{{ project.slug }}" aria-pressed="false"><span class="swatch"></span>{{ project.title }}</button>
-        {% endfor %}
-      </div>
-
-      <div class="stack-grid" data-stack-grid>
-        {% for label, items in architecture_groups %}
-          <div class="stack-group">
-            <h3>{{ label }}</h3>
-            <div class="chips">
-              {% for tech, users in items %}
-                <span class="chip tech" data-projects="{% for p in users %}{{ p.slug }} {% endfor %}">
-                  {{ tech }}
-                  <span class="dots" title="{% for p in users %}{{ p.title }}{% if not forloop.last %}, {% endif %}{% endfor %}">{% for p in users %}<i class="c-{{ p.color }}"></i>{% endfor %}</span>
-                </span>
-              {% endfor %}
-            </div>
-          </div>
-        {% endfor %}
       </div>
     </section>
 
