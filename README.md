@@ -20,5 +20,3 @@ The story behind each one is at **[sajeykslabs.com](https://sajeykslabs.com)**.
 ## Work with me
 
 I'm open to select freelance and collaboration work. [Email me](mailto:sajeyksmwangi@gmail.com) or find me on [LinkedIn](https://www.linkedin.com/in/samuel-mwangi-uno).
-
-<sub>This repo is the source of my portfolio: plain HTML, built from one content file.</sub>
