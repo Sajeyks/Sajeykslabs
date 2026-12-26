@@ -2,7 +2,7 @@ from django.test import TestCase
 from django.urls import reverse
 
 from .models import Project
-from .views import _architecture_groups, _build_log
+from .views import _build_log
 
 
 def make_project(title, year, tech, color="sky", order=0):
@@ -17,23 +17,6 @@ def make_project(title, year, tech, color="sky", order=0):
         order=order,
         live_url=f"https://{title.lower()}.com",
     )
-
-
-class ArchitectureGroupsTests(TestCase):
-    def test_tracks_which_projects_use_each_tech(self):
-        a = make_project("Alpha", 2024, "Django, Redis")
-        b = make_project("Beta", 2025, "Django, Paystack")
-        groups = dict(_architecture_groups([a, b]))
-
-        backend = dict(groups["Backend & Data"])
-        self.assertEqual(backend["Django"], [a, b])
-        self.assertEqual(backend["Redis"], [a])
-        self.assertEqual(dict(groups["Payments & Messaging"])["Paystack"], [b])
-
-    def test_unknown_tech_goes_to_other(self):
-        a = make_project("Alpha", 2024, "Something New")
-        groups = dict(_architecture_groups([a]))
-        self.assertEqual(dict(groups["Other"])["Something New"], [a])
 
 
 class BuildLogTests(TestCase):
@@ -53,7 +36,10 @@ class PageTests(TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertNotContains(response, "bootstrap")
         self.assertContains(response, 'class="card c-coral"')
-        self.assertContains(response, 'data-projects="alpha "')
+        self.assertNotContains(response, "Redis")
+
+    def test_health_check(self):
+        self.assertEqual(self.client.get("/healthz/").status_code, 200)
 
     def test_stylesheet_url_carries_content_hash(self):
         response = self.client.get(reverse("portfolio:home"))
@@ -63,3 +49,4 @@ class PageTests(TestCase):
         response = self.client.get(self.project.get_absolute_url())
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, "case-study c-coral")
+        self.assertContains(response, "Built with Django, Redis.")

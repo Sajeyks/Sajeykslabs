@@ -11,35 +11,37 @@ https://docs.djangoproject.com/en/6.0/ref/settings/
 """
 
 import os
-import shutil
 from pathlib import Path
+
+from dotenv import load_dotenv
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-# Vercel sets this automatically at build and runtime.
-ON_VERCEL = os.environ.get('VERCEL') == '1'
+# Real environment variables win over the file.
+load_dotenv(BASE_DIR / '.env')
 
 
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/6.0/howto/deployment/checklist/
 
-# SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = os.environ.get(
-    'SECRET_KEY',
-    'django-insecure-z_4i8iv693r36)o!vd%4-9xatj7du9#^o94x=y48y5&c6b*9nn',
-)
+# Off unless asked for, so a missing variable can't expose debug pages.
+DEBUG = os.environ.get('DEBUG', '').strip().lower() in {'1', 'true', 'yes', 'on'}
 
-# SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = os.environ.get('DEBUG', 'True') == 'True'
+SECRET_KEY = os.environ.get('SECRET_KEY', '').strip()
+if not SECRET_KEY:
+    if not DEBUG:
+        raise RuntimeError('SECRET_KEY must be set when DEBUG is off.')
+    SECRET_KEY = 'django-insecure-z_4i8iv693r36)o!vd%4-9xatj7du9#^o94x=y48y5&c6b*9nn'
 
-ALLOWED_HOSTS = ['localhost', '127.0.0.1', '.vercel.app']
-ALLOWED_HOSTS += [h for h in os.environ.get('ALLOWED_HOSTS', '').split(',') if h]
+ALLOWED_HOSTS = ['sajeykslabs.com', 'www.sajeykslabs.com', 'localhost', '127.0.0.1']
 
-CSRF_TRUSTED_ORIGINS = ['https://*.vercel.app']
-CSRF_TRUSTED_ORIGINS += [
-    o for o in os.environ.get('CSRF_TRUSTED_ORIGINS', '').split(',') if o
-]
+CSRF_TRUSTED_ORIGINS = ['https://sajeykslabs.com', 'https://www.sajeykslabs.com']
+
+# The host's proxy ends HTTPS and forwards plain HTTP with this header.
+SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
+SESSION_COOKIE_SECURE = not DEBUG
+CSRF_COOKIE_SECURE = not DEBUG
 
 
 # Application definition
@@ -89,23 +91,12 @@ WSGI_APPLICATION = 'config.wsgi.application'
 # Database
 # https://docs.djangoproject.com/en/6.0/ref/settings/#databases
 
-# Vercel's deployed filesystem is read-only except for /tmp, and /tmp is wiped
-# on every cold start. The committed db.sqlite3 is copied there once per cold
-# start so the admin (session writes, edits) works for that instance's
-# lifetime, but nothing written in production persists across deploys or
-# instance recycles. Treat db.sqlite3 as content shipped with the repo: edit
-# it locally and commit, don't rely on live /admin/ edits sticking in prod.
-if ON_VERCEL:
-    _db_path = Path('/tmp/db.sqlite3')
-    if not _db_path.exists():
-        shutil.copyfile(BASE_DIR / 'db.sqlite3', _db_path)
-else:
-    _db_path = BASE_DIR / 'db.sqlite3'
-
+# db.sqlite3 is content shipped with the repo: edit it locally and commit.
+# Each deploy starts from the committed copy, so live /admin/ edits don't last.
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': _db_path,
+        'NAME': BASE_DIR / 'db.sqlite3',
     }
 }
 
