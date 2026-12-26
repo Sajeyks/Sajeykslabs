@@ -1,4 +1,10 @@
-"""Build the site: content.toml + templates/ + static/ -> dist/ (plain HTML)."""
+"""Build the site: content.toml + templates/ + static/ -> dist/ (plain HTML).
+
+Preview at http://localhost:8000:
+    uv run build.py && uv run python -m http.server -d dist
+Pushing to main builds and publishes it (.github/workflows/deploy.yml).
+After changing products, redraw the README cards: uv run .github/readme/make.py
+"""
 
 import hashlib
 import shutil
