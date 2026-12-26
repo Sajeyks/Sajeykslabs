@@ -1,0 +1,222 @@
+# Everything the site says about you, your products and your writing.
+# Products and articles appear on the site in the order they appear here.
+
+[site]
+email = "sajeyksmwangi@gmail.com"
+linkedin_url = "https://www.linkedin.com/in/samuel-mwangi-uno"
+github_url = "https://github.com/Sajeyks"
+
+# Product fields
+#   slug       the page address: /work/<slug>/
+#   color      sky, coral, mint, lilac, butter or indigo
+#   problem    one string per paragraph (same for solution)
+#   Optional:  highlight, live_url, repo_url, features, lessons
+
+[[projects]]
+title = "DavinaRadius"
+slug = "davinaradius"
+year = 2024
+color = "sky"
+tagline = "Multi-tenant ISP billing and network management SaaS for African ISPs."
+highlight = "Multi-tenant SaaS, live in production"
+live_url = "https://davinaradius.com"
+roles = ["Product", "Backend", "Infrastructure", "Deployment", "Customer Support", "Marketing", "Documentation"]
+tech = ["Django", "PostgreSQL", "Redis", "Celery", "Celery Beat", "Docker Compose", "Traefik", "FreeRADIUS", "MikroTik RouterOS API", "WireGuard", "S3 backups", "Stalwart Mail", "Cloudflare", "REST API"]
+problem = [
+  "Many African ISPs operate on limited budgets, often without public IPs, and have few affordable systems that let them start small and scale as they grow.",
+]
+solution = [
+  "DavinaRadius consolidates hotspot billing, PPPoE billing, and router management into a single multi-tenant platform, so an ISP can run its whole operation from one dashboard instead of stitching together separate tools.",
+  "Each ISP gets a white-label captive portal, its own custom domain, and its own branding, with deep analytics on usage, router health, and growth built in from day one.",
+]
+features = [
+  "Hotspot billing",
+  "PPPoE billing",
+  "Router management",
+  "Multi-tenancy",
+  "White-label captive portals",
+  "Custom domains and branding",
+  "Customer portals",
+  "Deep ISP analytics",
+  "Automated billing",
+  "Router health monitoring",
+  "Growth analytics",
+]
+
+[[projects]]
+title = "Tenthliner"
+slug = "tenthliner"
+year = 2025
+color = "coral"
+tagline = "LegalTech platform for Kenyan court e-filing compliance."
+highlight = "200,000+ pages processed"
+live_url = "https://tenthliner.com"
+roles = ["Product", "Backend", "Infrastructure", "Customer Support"]
+tech = ["Django", "PyMuPDF", "Celery", "Redis", "SeaweedFS", "ClamAV", "Docker", "Paystack"]
+problem = [
+  "Kenyan courts require PDFs filed with them to meet strict e-filing requirements, including line numbering every ten lines, known as tenthlining. Getting this wrong risks a filing being rejected outright.",
+]
+solution = [
+  "Tenthliner is a PDF ingestion pipeline built for lawyers, handling text PDFs, scanned PDFs, handwritten PDFs, and mixed documents correctly, including documents over 2,000 pages long.",
+  "It runs the numbering as a background job, so a lawyer can close the browser and come back for the result, with Paystack handling billing.",
+]
+lessons = [
+  "Customer support is about reassurance as much as bug fixing.",
+  "Simplifying onboarding dramatically increased adoption.",
+  "Built around real user feedback, not assumptions.",
+]
+
+[[projects]]
+title = "T-Filer CMS"
+slug = "tfilercms"
+year = 2026
+color = "indigo"
+tagline = "Practice management for Kenyan advocates and law firms."
+live_url = "https://tfilercms.com"
+roles = ["Product", "Backend", "Infrastructure", "Pricing", "SEO"]
+tech = ["Django", "PostgreSQL", "Celery", "Celery Beat", "Redis", "PyMuPDF", "Google Calendar API", "Google Cloud Vision", "Paystack", "Docker"]
+problem = [
+  "Kenyan law firms track matters, court deadlines and filing preparation across diaries, shared drives and separate PDF tools. Practice management suites focus on billing and accounting, and leave preparing documents for court filing to the firm.",
+]
+solution = [
+  "T-Filer CMS gives each firm shared matters with file numbers, a firm calendar for deadlines and hearings, and an activity trail of who did what and when.",
+  "Court-ready document preparation (tenthlining, merging bundles, splitting e-filing volumes) sits inside each matter, next to the case it belongs to.",
+]
+features = [
+  "Matters with file numbers, parties, tags and saved documents",
+  "Shared firm calendar for deadlines and hearings, with Google Calendar sync",
+  "Firm roles for members, admins and owners",
+  "Append-only activity trail, numbered per firm",
+  "Document prep: tenthlining, bundle merging and e-filing volume splitting",
+  "Flat firm subscriptions by size band, paid by card or M-Pesa",
+  "People and storage limits with early warnings",
+]
+
+[[projects]]
+title = "57Places"
+slug = "57places"
+year = 2025
+color = "mint"
+tagline = "Travel marketplace connecting travelers with African tour agencies."
+highlight = "Cold start solved via claimable agency profiles"
+live_url = "https://57places.com"
+roles = ["Product", "Backend", "Infrastructure", "Internal Tooling"]
+tech = ["Cloudflare", "Application-level caching", "Scheduled jobs", "Internal AI tooling"]
+problem = [
+  "African tour agencies are difficult to discover online, and travelers struggle to compare tours across them.",
+]
+solution = [
+  "57Places solves the marketplace cold start problem by creating agency profiles upfront, which agencies can later claim, so the marketplace has real content from day one instead of an empty directory.",
+  "Image heavy pages are optimized with Cloudflare object storage and image transformations, backed by application level caching and multiple scheduling models to keep the catalog fresh.",
+  "To seed content faster, I built internal AI-assisted tools that pull agency and tour details from posters and existing websites, rather than entering everything by hand.",
+]
+
+[[projects]]
+title = "Clariss"
+slug = "clariss"
+year = 2024
+color = "lilac"
+tagline = "Creative colour platform for designers, from extraction to palettes."
+highlight = "Around 10,000+ monthly active users"
+live_url = "https://clariss.xyz"
+roles = ["Product", "Backend", "Frontend", "Customer Support"]
+tech = ["Client-side JavaScript", "k-means clustering", "Server-side caching"]
+problem = [
+  "Designers pulling colours from a reference image, or building a matching palette, usually rely on manual tools or ones that upload the image to a server they do not control.",
+]
+solution = [
+  "Clariss started as a colour extraction tool and expanded, based on user feedback, into palette generation, colour harmonies, Pantone conversion, and searchable colour pages.",
+  "Image colour extraction moved from Python backend processing to browser-side JavaScript, so nothing leaves the user's device. Palette pages moved from modals to indexed pages for SEO, and caching cut database load significantly.",
+]
+features = [
+  "Colour extraction",
+  "Palette generation",
+  "Colour harmonies",
+  "Pantone conversion",
+  "Searchable colour pages",
+]
+lessons = [
+  "Indexable pages beat modals for organic discovery.",
+  "Caching solved database load before the database became the bottleneck.",
+  "Moving processing to the browser cut both cost and privacy risk at once.",
+]
+
+[[projects]]
+title = "Take5"
+slug = "take5"
+year = 2026
+color = "butter"
+tagline = "Browser-based word guessing game, play alone or challenge a friend."
+live_url = "https://take5game.com"
+roles = ["Product", "Backend", "Frontend"]
+tech = ["Django", "Bootstrap", "JavaScript", "REST API"]
+problem = [
+  "Most casual word games require an app install or an account just to play a few rounds with a friend.",
+]
+solution = [
+  "Take5 is a browser word guessing game built with Django, Bootstrap, and JavaScript, playable in short bursts alone or against a friend without installing anything.",
+]
+
+[[projects]]
+title = "Vane"
+slug = "vane"
+year = 2026
+color = "coral"
+tagline = "A native Mac photo and video viewer that opens whole folders and searches by what is in them."
+highlight = "Native Mac app, one-time $25"
+live_url = "https://vane.sajeykslabs.com"
+roles = ["Product", "Design", "Native App", "Backend", "Infrastructure", "Licensing"]
+tech = ["Swift", "SwiftUI", "Vision", "FFmpeg", "Sparkle", "Polar", "Django", "Svelte", "SQLite", "Cloudflare", "Docker"]
+problem = [
+  "Mac photo browsing is split between Finder previews, which crop and hide subfolders, and library apps that want to import everything and own your files.",
+  "People with years of photos and videos in ordinary folders need to look through them quickly, find things by what is in the picture, and keep everything on their own disk.",
+]
+solution = [
+  "Vane is a native macOS viewer for photos and videos, written in Swift. It opens a folder as one flat window, shows whole photos instead of cropped squares, and groups Live Photos as one item.",
+  "Search runs on the device: by what is in a picture, by words inside photos, and by sounds and speech in videos. Nothing is uploaded, and there is no account.",
+  "I also built the product website, with a download button that follows the app's update feed, a small privacy-minded counter for downloads and update checks, opt-in crash reports, and an owner dashboard for reading them.",
+]
+features = [
+  "Opens a whole folder, with every subfolder flattened into one view",
+  "Whole photos instead of square crops, and Live Photos shown as one",
+  "Search by what is in a picture, the words in photos, and sounds and speech in videos",
+  "Filter by camera and lens, and tag with one key",
+  "Trim, caption and make GIFs from video",
+  "Automatic updates through Sparkle, with signed releases",
+  "One-time unlock through Polar, no subscription",
+  "Everything is computed on the device",
+]
+
+[[projects]]
+title = "Le Cook"
+slug = "lecook"
+year = 2026
+color = "mint"
+tagline = "A parody startup studio that launches fake startups nobody asked for."
+live_url = "https://lecook.sajeykslabs.com"
+roles = ["Product", "Backend", "Design", "Infrastructure"]
+tech = ["Django", "HTMX", "Alpine.js", "SQLite", "Cloudflare", "Docker"]
+problem = [
+  "Social commentary about money, faith, fashion and startup culture travels better as a joke people can click through than as an essay, but a joke only lands if it looks real.",
+  "Each idea needed its own believable brand and design, released on its own schedule, without the studio around it getting in the way.",
+]
+solution = [
+  "Le Cook is a studio of satirical startups. Every release is a complete, realistic-looking site with its own name and its own hand-written design, from a store selling pants with boxers sewn on to a prayer subscription service.",
+  "Releases sit in stealth mode as locked cards until their launch date, or until I launch them by hand, and every URL is gated by middleware so unreleased sites cannot be guessed.",
+  "A small shared kit handles fake carts and checkouts, ending in a punchline instead of a charge.",
+]
+features = [
+  "Each release lives in its own folder and is picked up and routed automatically",
+  "Release details come from one file per release, validated and synced into the database",
+  "Stealth mode with locked cards, countdowns and secret preview links",
+  "Launch now and undo launch from a phone-friendly launch board",
+  "Search and sector filters on the homepage, updated live with HTMX",
+  "A store kit for fake carts and checkouts that end in a punchline",
+  "Own stylesheet per release, so every startup looks like a different company",
+]
+
+[[articles]]
+title = "Custom User Authentication with Simple JWT in Django RESTful"
+publisher = "Educative"
+url = "https://www.educative.io/courses/custom-user-authentication-with-simple-jwt-in-django-restful"
+summary = "A course on implementing JWT authentication in Django REST Framework: custom user creation, email verification, token management, and password resets."

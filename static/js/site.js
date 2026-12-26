@@ -76,6 +76,13 @@
     });
   }
 
+  /* Pages are built once, so keep the footer year current here. */
+  function currentYear() {
+    var year = document.querySelector("[data-year]");
+    if (year) year.textContent = new Date().getFullYear();
+  }
+
   ambient();
+  currentYear();
   copyEmail();
 })();

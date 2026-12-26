@@ -1,19 +1,15 @@
-# Python / Django
+# Build output
+dist/
+
+# Python
 .venv/
 __pycache__/
-*.py[cod]
-*.pyo
-staticfiles/
-*.log
 
 # Secrets
 .env
 .env.*
-!.env.example
-.env.example
-# OS
+
+# OS and editor
 .DS_Store
 Thumbs.db
-
-# Editor
 .vscode/

@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+
+{% block title %}{{ project.title }} &middot; Sajeyks{% endblock %}
+{% block meta_description %}{{ project.tagline }}{% endblock %}
+
+{% block content %}
+
+  <article class="wrap case-study c-{{ project.color }}">
+    <a href="/#products" class="case-study__back">&larr; Featured products</a>
+
+    <header class="case-study__header">
+      <div class="card__top">
+        {% if project.live_url %}<span class="live">Live</span>{% endif %}
+        <span class="card__year">{{ project.year }}</span>
+      </div>
+      <h1 class="case-study__title">{{ project.title }}</h1>
+      <p class="case-study__tagline">{{ project.tagline }}</p>
+
+      {% if project.highlight %}
+        <p class="card__stat">{{ project.highlight }}</p>
+      {% endif %}
+
+      {% if project.roles %}
+        <div class="chips chips--roles">
+          {% for item in project.roles %}<span class="chip">{{ item }}</span>{% endfor %}
+        </div>
+      {% endif %}
+
+      <div class="case-study__links">
+        {% if project.live_url %}<a class="btn-soft" href="{{ project.live_url }}" target="_blank" rel="noopener">View live &nearr;</a>{% endif %}
+        {% if project.repo_url %}<a class="btn-link" href="{{ project.repo_url }}" target="_blank" rel="noopener">Source &nearr;</a>{% endif %}
+      </div>
+    </header>
+
+    <div class="case-study__body">
+      <section class="case-study__block">
+        <h2>Problem</h2>
+        {% for paragraph in project.problem %}
+          <p>{{ paragraph }}</p>
+        {% endfor %}
+      </section>
+
+      <section class="case-study__block">
+        <h2>What I built</h2>
+        {% for paragraph in project.solution %}
+          <p>{{ paragraph }}</p>
+        {% endfor %}
+      </section>
+
+      {% if project.features %}
+        <section class="case-study__block">
+          <h2>Key features</h2>
+          <ul class="case-study__list">
+            {% for feature in project.features %}
+              <li>{{ feature }}</li>
+            {% endfor %}
+          </ul>
+        </section>
+      {% endif %}
+
+      {% if project.lessons %}
+        <section class="case-study__block">
+          <h2>Lessons</h2>
+          <ul class="case-study__list">
+            {% for lesson in project.lessons %}
+              <li>{{ lesson }}</li>
+            {% endfor %}
+          </ul>
+        </section>
+      {% endif %}
+    </div>
+
+    {% if project.tech %}
+      <p class="case-study__stack">Built with {{ project.tech|join(", ") }}.</p>
+    {% endif %}
+
+  </article>
+
+{% endblock %}
